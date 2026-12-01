@@ -1,8 +1,8 @@
 {
   "upstream": {
     "repo": "cursor/plugins",
-    "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
-    "version": "0.15.49",
+    "commit": "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9",
+    "version": "0.15.50",
     "map": {
       "pstack/skills": "skills",
       "pstack/agents": "agents",
