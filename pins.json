@@ -23,7 +23,7 @@
   },
   "t3": {
     "repo": "pingdotgg/t3code",
-    "commit": "39f58555b65ffd01b9ab11624d13bf430a8c7887",
+    "commit": "150eccf13a17faac31faf156f15c602df930b0ee",
     "paths": [
       "apps/server/src/mcp/McpToolExposure.ts",
       "apps/server/src/mcp/toolkits/attachment/tools.ts",
