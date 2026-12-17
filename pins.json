@@ -23,13 +23,14 @@
   },
   "t3": {
     "repo": "pingdotgg/t3code",
-    "commit": "150eccf13a17faac31faf156f15c602df930b0ee",
+    "commit": "24076bc88d63ab09d14d8f611be65332a0906c08",
     "paths": [
       "apps/server/src/mcp/McpToolExposure.ts",
       "apps/server/src/mcp/toolkits/attachment/tools.ts",
       "apps/server/src/mcp/toolkits/device/tools.ts",
       "apps/server/src/mcp/toolkits/environment/tools.ts",
       "apps/server/src/mcp/toolkits/feedback/tools.ts",
+      "apps/server/src/mcp/toolkits/homeWidgets/tools.ts",
       "apps/server/src/mcp/toolkits/html/tools.ts",
       "apps/server/src/mcp/toolkits/issues/tools.ts",
       "apps/server/src/mcp/toolkits/message/tools.ts",
