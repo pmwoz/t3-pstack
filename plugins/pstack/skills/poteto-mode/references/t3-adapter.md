@@ -47,7 +47,7 @@ A skill that names another one ("the **how** skill", "run `/deslop`", "the **pro
 
 Use the `pull_request_*` tools, `ci_logs`, and `ci_rerun` when T3 lists them, wherever a playbook reads, lists, opens, edits, reviews, replies on, closes, or merges a PR, or reads or re-runs its checks. Without them, the playbooks' forge commands apply.
 
-None of them takes a `url`. `pull_request_read`, `pull_request_update`, `pull_request_respond`, `pull_request_review`, `pull_request_merge`, `ci_logs`, and `ci_rerun` take `number`, plus `repository` for another repository. `pull_request_list` and `pull_request_create` take neither and work on the thread's repository. The link and watch tools are the other way round: pass the PR's `url`, because they reject a bare `number`. `link_pull_requests` takes `urls`.
+None of them takes a `url`. `pull_request_read`, `pull_request_update`, `pull_request_respond`, `pull_request_review`, `pull_request_merge`, `ci_logs`, and `ci_rerun` take `number`, plus `repository` for another repository. `pull_request_list` and `pull_request_create` take neither and work on the thread's repository. The link and watch tools are the other way round: pass the PR's `url`, because they reject a bare `number`. For a custom host pass `repository` and `number` with it. `link_pull_requests` takes `urls`.
 
 A `pull_request_read` result shows green CI when `checks.failed` is empty, `checks.pending` is 0, and `checks.incomplete` is absent. `checks.passed` counts only successful checks, and skipped and neutral ones do not block. A report that CI or a bot attached to the head commit as a GitHub PR artifact, such as a test or coverage report, is listed with `include: ["artifacts"]`. Read one body with `artifact` set to its `number` or exact `name`, and page with `artifacts.nextCursor` as `cursor`.
 
@@ -55,7 +55,7 @@ A `pull_request_read` result shows green CI when `checks.failed` is empty, `chec
 
 ## Long shell commands
 
-- **On Claude**, start a gate, a test suite, or a build with `run_in_background` and wait for the result that holds its ID. In the next step, never in the same one, call `t3_background_wait` with `taskIds: [<that ID>]`. A guessed ID registers no wait. End the turn only when the result lists the ID in `matched`. Otherwise the command no longer runs, so read its output and exit code now. The command's exit wakes you, and so does each delegated task that finishes.
+- **On Claude**, start a gate, a test suite, or a build with `run_in_background` and wait for the result that holds its ID. In the next step, never in the same one, call `t3_background_wait` with `taskIds: [<that ID>]`. A guessed ID registers no wait. End the turn only when the result lists the ID in `matched`. Otherwise check the command: when it has finished, read its output and exit code now, and when it still runs, call again with the ID its start returned. The command's exit wakes you, and so does each delegated task that finishes.
   - Add `needsUserAction: true` when only the user can end the command, such as a CLI sign-in. Never mark a dev server or a watcher you leave running.
   - Never wait in a foreground loop while children run, because a child's completion can stay queued until your turn ends. A foreground call stops at 600000 ms whatever its `timeout`.
   - Add no waiter loop for a command you started with `run_in_background`. Use an `until [ -s x.exit ]` loop, itself run with `run_in_background`, only for an exit file that another process writes.
