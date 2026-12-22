@@ -3,7 +3,7 @@
 The pstack skills are Cursor's, kept as upstream wrote them. These files map every Cursor mechanic they name to T3 Code, for the Claude and the Codex provider. Everything else in the skills holds as written.
 
 - **This file** is for every thread that runs a pstack skill.
-- **[t3-adapter-root.md](t3-adapter-root.md)** is for every top-level thread. Read it in full now, before you write or delete anything. A delegated child skips it, unless its brief tells it to start agents. Its sections are Subagents, Model per role, Worktrees and parallel writers, Pull requests, Waiting and loops, Questions and the user, and Cursor products with no counterpart.
+- **[t3-adapter-root.md](t3-adapter-root.md)** is for every top-level thread. Read it in full now, before you write or delete anything. A delegated child skips it, unless its brief tells it to start agents or to open or merge a PR. Its sections are Subagents, Model per role, Worktrees and parallel writers, Pull requests, Waiting and loops, Questions and the user, and Cursor products with no counterpart.
 - **[t3-adapter-benny.md](t3-adapter-benny.md)** is for `automations/benny` and for adding an MCP server.
 
 T3 Code's own injected instructions and tool descriptions win over these files, except where a file names a T3 rule and replaces it for pstack. Report any other conflict to the user.

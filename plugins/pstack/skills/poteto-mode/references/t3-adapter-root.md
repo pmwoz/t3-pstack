@@ -1,6 +1,6 @@
 # pstack under T3 Code, for the root thread
 
-Read [t3-adapter.md](t3-adapter.md) first. It defines `<pstack-root>`, the work dir, the PR tools, and long shell commands. This file is for every top-level thread, and for a child whose brief tells it to start agents.
+Read [t3-adapter.md](t3-adapter.md) first. It defines `<pstack-root>`, the work dir, the PR tools, and long shell commands. This file is for every top-level thread, and for a child whose brief tells it to start agents or to open or merge a PR.
 
 ## Subagents
 
