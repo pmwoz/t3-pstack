@@ -21,7 +21,7 @@ Run this when `upstream.commits` is not empty.
 
 1. Run `bun run sync`. It three-way merges the new upstream commit into `plugins/pstack`, replaces `upstream/`, and moves the pin. Exit code 2 means conflicts, and the JSON lists them.
 2. Resolve every conflict marker in `plugins/pstack`. Keep the upstream change and reapply this port's drift on top. Keep the drift's reason in `drift.json` true.
-3. Read each upstream commit in the report with `git -C .cache/cursor__plugins show <sha>`. Decide whether it adds a Cursor mechanic that `plugins/pstack/skills/poteto-mode/references/t3-adapter.md` does not map: a new Task parameter, a cloud feature, a new model slug, a Cursor built-in, or a new skill that spawns subagents. Extend the adapter when it does. A new skill needs nothing else.
+3. Read each upstream commit in the report with `git -C .cache/cursor__plugins show <sha>`. Decide whether it adds a Cursor mechanic that the adapter files `plugins/pstack/skills/poteto-mode/references/t3-adapter*.md` do not map: a new Task parameter, a cloud feature, a new model slug, a Cursor built-in, or a new skill that spawns subagents. Extend the adapter when it does, in the root file unless a delegated child needs the mapping. A new skill needs nothing else.
 4. If upstream now does what a drift entry did, take upstream's file and delete the entry.
 5. Run `bun run check`, `bun test tools`, and `bun run typecheck`. All must pass.
 6. Run `bun run version <next>`. Bump the minor version when the upstream version changed, else the patch version.

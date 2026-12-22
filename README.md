@@ -59,7 +59,7 @@ The full list is in [`plugins/pstack/skills`](plugins/pstack/skills). The `princ
 
 ## What changes under T3 Code
 
-The skills are written for Cursor. One file, [`t3-adapter.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter.md), tells the agent how each Cursor feature maps to T3 Code.
+The skills are written for Cursor. [`t3-adapter.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter.md) tells every pstack thread how each Cursor feature maps to T3 Code. A top-level thread also reads [`t3-adapter-root.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter-root.md), and benny's automations have [`t3-adapter-benny.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter-benny.md).
 
 - A subagent runs as a T3 child task (`delegate_task`). Each child picks its own provider and model, so one review panel can mix Claude and Codex.
 - `/loop` around a pull request becomes a T3 PR watch. `/loop` on a fixed interval becomes a T3 scheduled task.
@@ -109,7 +109,7 @@ Claude refuses a Skill tool call to a skill marked `disable-model-invocation: tr
 2. Add the reason to `drift.json`.
 3. Run `bun run check`, `bun test tools`, and `bun run typecheck`.
 
-Prefer a change to `t3-adapter.md` over a change to an upstream file. Every drifted file can conflict on the next sync.
+Prefer a change to the `t3-adapter*.md` files over a change to an upstream file. Every drifted file can conflict on the next sync.
 
 ### Maintenance
 

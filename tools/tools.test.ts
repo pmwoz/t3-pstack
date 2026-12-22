@@ -404,6 +404,14 @@ test("t3ToolNames resolves tool names held in constants", () => {
   expect([...t3ToolNames(contract)].sort()).toEqual(["html_render", "preview_open", "tool_search"]);
 });
 
+test("t3-adapter.md names every section of the root file, so a reader knows when to open it", () => {
+  const read = (name: string) => readFileSync(join(PLUGIN_DIR, "skills/poteto-mode/references", name), "utf8");
+  const sections = [...read("t3-adapter-root.md").matchAll(/^## (.+)$/gm)].map((m) => m[1]!);
+  const pointer = read("t3-adapter.md").split("\n").find((line) => line.includes("(t3-adapter-root.md)"))!;
+  expect(sections.length).toBeGreaterThan(0);
+  expect(sections.filter((s) => !pointer.includes(s))).toEqual([]);
+});
+
 describe("session-start hook", () => {
   const readPluginJson = (path: string) => JSON.parse(readFileSync(join(PLUGIN_DIR, path), "utf8"));
   const sessionStart = (hooksPath: string) => {
