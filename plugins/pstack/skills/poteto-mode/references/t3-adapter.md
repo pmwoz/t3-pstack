@@ -3,7 +3,7 @@
 The pstack skills are Cursor's, kept as upstream wrote them. These files map every Cursor mechanic they name to T3 Code, for the Claude and the Codex provider. Everything else in the skills holds as written.
 
 - **This file** is for every thread that runs a pstack skill.
-- **[t3-adapter-root.md](t3-adapter-root.md)** is for a thread that starts agents, opens or lands a PR, watches or schedules something, or asks the user. Read it in full before the first of these. Its sections are Subagents, Model per role, Worktrees and parallel writers, Pull requests, Waiting and loops, Questions and the user, and Cursor products with no counterpart. A delegated child that only does the work in its brief skips it.
+- **[t3-adapter-root.md](t3-adapter-root.md)** is for every top-level thread. Read it in full now, before you write or delete anything. A delegated child skips it, unless its brief tells it to start agents. Its sections are Subagents, Model per role, Worktrees and parallel writers, Pull requests, Waiting and loops, Questions and the user, and Cursor products with no counterpart.
 - **[t3-adapter-benny.md](t3-adapter-benny.md)** is for `automations/benny` and for adding an MCP server.
 
 T3 Code's own injected instructions and tool descriptions win over these files, except where a file names a T3 rule and replaces it for pstack. Report any other conflict to the user.
@@ -37,6 +37,7 @@ A skill that names another one ("the **how** skill", "run `/deslop`", "the **pro
 ## When you are a delegated child
 
 - **Workspace.** Work only in the worktree your brief names, or the one you started in. Commit your work and report the branch and head SHA. A read-only lane reads code, diffs, and the evidence a writing lane produced, only at the path and SHA in its brief. It does not build or run the app unless the brief asks for that.
+- **A before run.** Reproduce the old behavior only in a separate detached worktree at the base revision: the one your brief names, or one you add with `git worktree add --detach` under `${TMPDIR:-/tmp}/pstack/<repo>/<run>/` and remove by its exact path. Never copy base files into the head checkout or switch its revision.
 - **Questions.** Never ask the user. Return `BLOCKED` with the question. Do the same when you need a secret or an MCP server. The brief then gives you the path of the secret's file, never its value. Put text the user must read in your report, because a message or a visual you send lands in your own thread.
 - **Pull requests.** Return the URL and head SHA of a PR you open or work on, and the URL of an issue you file. The root links them. Told to babysit, do one `check` pass, fix what you can, and return the PR state. Never arm a watch.
 - **Shipping verdict.** Post it with `pull_request_review`, `verdict: "comment"`, and `expectedHeadSha` set to the full head SHA you ran. The `body` holds `PASS`, `PASS+NOTES`, or `FAIL` and that SHA, and each finding with a file and line goes in `comments`. Never send `approve` or `request-changes`, because T3 agents act as the user's forge account.
@@ -46,13 +47,15 @@ A skill that names another one ("the **how** skill", "run `/deslop`", "the **pro
 
 Use the `pull_request_*` tools, `ci_logs`, and `ci_rerun` when T3 lists them, wherever a playbook reads, lists, opens, edits, reviews, replies on, closes, or merges a PR, or reads or re-runs its checks. Without them, the playbooks' forge commands apply.
 
-They take `number`, plus `repository` for another repository, and reject `url`. The link and watch tools are the other way round. They take the PR's `url` and reject a bare `number`.
+None of them takes a `url`. `pull_request_read`, `pull_request_update`, `pull_request_respond`, `pull_request_review`, `pull_request_merge`, `ci_logs`, and `ci_rerun` take `number`, plus `repository` for another repository. `pull_request_list` and `pull_request_create` take neither and work on the thread's repository. The link and watch tools are the other way round: pass the PR's `url`, because they reject a bare `number`. `link_pull_requests` takes `urls`.
 
 A `pull_request_read` result shows green CI when `checks.failed` is empty, `checks.pending` is 0, and `checks.incomplete` is absent. `checks.passed` counts only successful checks, and skipped and neutral ones do not block. A report that CI or a bot attached to the head commit as a GitHub PR artifact, such as a test or coverage report, is listed with `include: ["artifacts"]`. Read one body with `artifact` set to its `number` or exact `name`, and page with `artifacts.nextCursor` as `cursor`.
 
+**Babysit threads and CI.** Read review threads with `pull_request_read` and `include: ["threads"]`, and page with `conversation.nextCursor` as `cursor` until it is null. Triage again a comment whose `editedAt` is later than your last reply in its thread. Reply with `pull_request_respond` and the thread's `id` as `reviewThreadId`. Set `resolved: true` on a bot's thread once the reply cites the fixing commit or a disproof. Leave escalated threads and human reviewers' threads open. Read a failing check with `ci_logs`, and spend a flake's one fresh build as `ci_rerun` with that `check`.
+
 ## Long shell commands
 
-- **On Claude**, start a gate, a test suite, or a build with `run_in_background` and wait for the result that holds its ID. In the next step, never in the same one, call `t3_background_wait` with that ID, then end the turn. A guessed ID registers no wait. When the call answers that the ID is not running, the command has already finished, so read its output. The command's exit wakes you, and so does each delegated task that finishes.
+- **On Claude**, start a gate, a test suite, or a build with `run_in_background` and wait for the result that holds its ID. In the next step, never in the same one, call `t3_background_wait` with `taskIds: [<that ID>]`. A guessed ID registers no wait. End the turn only when the result lists the ID in `matched`. Otherwise the command no longer runs, so read its output and exit code now. The command's exit wakes you, and so does each delegated task that finishes.
   - Add `needsUserAction: true` when only the user can end the command, such as a CLI sign-in. Never mark a dev server or a watcher you leave running.
   - Never wait in a foreground loop while children run, because a child's completion can stay queued until your turn ends. A foreground call stops at 600000 ms whatever its `timeout`.
   - Add no waiter loop for a command you started with `run_in_background`. Use an `until [ -s x.exit ]` loop, itself run with `run_in_background`, only for an exit file that another process writes.

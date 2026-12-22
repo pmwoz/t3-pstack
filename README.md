@@ -59,7 +59,7 @@ The full list is in [`plugins/pstack/skills`](plugins/pstack/skills). The `princ
 
 ## What changes under T3 Code
 
-The skills are written for Cursor. [`t3-adapter.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter.md) tells every pstack thread how each Cursor feature maps to T3 Code. A thread that starts agents or owns a PR also reads [`t3-adapter-root.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter-root.md), and benny's automations have [`t3-adapter-benny.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter-benny.md).
+The skills are written for Cursor. [`t3-adapter.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter.md) tells every pstack thread how each Cursor feature maps to T3 Code. A top-level thread also reads [`t3-adapter-root.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter-root.md), and benny's automations have [`t3-adapter-benny.md`](plugins/pstack/skills/poteto-mode/references/t3-adapter-benny.md).
 
 - A subagent runs as a T3 child task (`delegate_task`). Each child picks its own provider and model, so one review panel can mix Claude and Codex.
 - `/loop` around a pull request becomes a T3 PR watch. `/loop` on a fixed interval becomes a T3 scheduled task.
